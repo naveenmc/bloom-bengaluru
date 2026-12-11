@@ -1,1 +1,6 @@
-node_modules/\ndist/\n.env\n.DS_Store\n.bloom-data/\nprofiles.json\n
+node_modules/
+dist/
+.env
+.DS_Store
+.bloom-data/
+profiles.json
