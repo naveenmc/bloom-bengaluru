@@ -1,0 +1,6 @@
+export const ORIGIN={lat:12.9569,lng:77.6387};
+export const toGeo=(x,z)=>({lat:ORIGIN.lat-z/111320,lng:ORIGIN.lng+x/(111320*Math.cos(ORIGIN.lat*Math.PI/180))});
+export const toWorld=(lat,lng)=>({x:(lng-ORIGIN.lng)*111320*Math.cos(ORIGIN.lat*Math.PI/180),z:(ORIGIN.lat-lat)*111320});
+export const spirits=[{id:'fern',name:'Fernling',kind:'Grove spirit',color:'#b5db72',x:30,z:-24,rarity:'Common',seed:20},{id:'moss',name:'Mossbun',kind:'Garden guardian',color:'#87c9a0',x:-72,z:65,rarity:'Common',seed:25},{id:'sun',name:'Solara',kind:'Sunlight spirit',color:'#ffc46c',x:115,z:96,rarity:'Rare',seed:50},{id:'dew',name:'Dewdrop',kind:'Rain spirit',color:'#99d3ed',x:-130,z:-94,rarity:'Uncommon',seed:35},{id:'petal',name:'Petalune',kind:'Night blossom',color:'#d6a5e8',x:185,z:-155,rarity:'Rare',seed:50},{id:'ember',name:'Amberwing',kind:'Golden wanderer',color:'#fa9d76',x:-210,z:154,rarity:'Uncommon',seed:35}];
+export function validateProfile(p){return p&&typeof p.name==='string'&&p.name.trim().length>=2&&p.name.trim().length<=24&&Number.isInteger(Number(p.age))&&Number(p.age)>=13&&Number(p.age)<=100&&['sage','sunset','lilac'].includes(p.avatar)}
+export function canCollect(p,s){return Math.hypot(p.x-s.x,p.z-s.z)<=50}
